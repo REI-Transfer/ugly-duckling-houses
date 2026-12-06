@@ -62,11 +62,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero VSL — large, right above the form */}
-          <div className="mt-4 md:mt-6 mx-auto max-w-3xl">
-            <HeroVSL accent={config.accentColor} />
-          </div>
-
           {/* Survey Form */}
           <div className="mt-4 md:mt-6 mx-auto max-w-3xl">
             <SurveyCard recordCompanyName={config.companyName}
@@ -75,6 +70,11 @@ export default function HomePage() {
               serviceAreas={parsedServiceAreas}
               disqualifiedPropertyTypes={disqualifiedPropertyTypes}
             />
+          </div>
+
+          {/* Hero VSL — moved below the form (William 2026-12-06: address bar above the video) */}
+          <div className="mt-4 md:mt-6 mx-auto max-w-3xl">
+            <HeroVSL accent={config.accentColor} />
           </div>
 
           {/* Meet the team — local trust, sits directly below the form */}
