@@ -11,13 +11,14 @@ const MONTH_NAMES = [
 ]
 
 interface QuizCardProps {
+  companyName: string
   marketName: string
   phoneDisplay: string
   phoneHref: string
   serviceAreas: Array<{ id: string; centerLat: number; centerLng: number; radiusMiles: number }>
 }
 
-export default function QuizCard({ marketName, phoneDisplay, phoneHref, serviceAreas }: QuizCardProps) {
+export default function QuizCard({ companyName, marketName, phoneDisplay, phoneHref, serviceAreas }: QuizCardProps) {
   const month = MONTH_NAMES[new Date().getMonth()]
 
   // No intro/gate: SurveyCard mounts immediately so the address field is the
@@ -56,6 +57,7 @@ export default function QuizCard({ marketName, phoneDisplay, phoneHref, serviceA
 
       {/* SurveyCard mounted directly. Step 1.1 = "Enter your address to get started". */}
       <SurveyCard
+        companyName={companyName}
         phoneDisplay={phoneDisplay}
         phoneHref={phoneHref}
         serviceAreas={serviceAreas}
